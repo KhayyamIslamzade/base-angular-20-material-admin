@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+
+.sidebar-menu {
+  padding: 0.75em 1em;
+  line-height: 1;
+
+  &-item {
+    width: unset;
+    cursor: pointer !important;
+    border-radius: var(--mat-sys-corner-extra-large);
+    margin-bottom: 5px;
+    &-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+    &-label {
+      white-space: break-spaces;
+      line-height: 1;
+      margin-top: 5px;
+    }
+    &.child {
+      margin-left: 1.5em;
+    }
+    &:hover {
+      background-color: var(--mat-sys-primary-container);
+    }
+    &.active {
+      background-color: var(--mat-sys-primary-container);
+    }
+  }
+  @include mat.list-overrides(
+    (
+      list-item-label-text-color: var(--mat-sys-primary),
+      list-item-hover-label-text-color: var(--mat-sys-primary),
+      list-item-focus-label-text-color: var(--mat-sys-primary),
+      list-item-leading-icon-color: var(--mat-sys-primary),
+      list-item-hover-leading-icon-color: var(--mat-sys-primary),
+      list-item-focus-state-layer-color: var(--mat-sys-primary),
+      list-item-label-text-size: 14px,
+    )
+  );
+}

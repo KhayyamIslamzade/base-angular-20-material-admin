@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.mat-sidenav-container.layout {
+  flex: 1;
+  // height: 100%; /* Fill remaining height under header */
+  overflow: hidden; /* Important to remove nested scrollbar */
+  height: calc(100vh - var(--mat-toolbar-standard-height));
+
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0; /* CRITICAL: allow it to shrink inside container */
+    background-color: var(--mat-sys-surface-container-low);
+    .scrollable-content {
+      flex: 1 1 auto;
+      min-block-size: 0; /* CRITICAL: without this you get phantom scrollbars */
+      overflow: auto; /* shows scrollbar only if there’s real overflow */
+      padding: 16px; /* safe to add padding here */
+    }
+  }
+}

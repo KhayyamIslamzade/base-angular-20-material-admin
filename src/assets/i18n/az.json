@@ -1,0 +1,23 @@
+{
+  "validationMessage": {
+    "isRequired": "{{value}} boş giriləbilməz",
+    "alreadyTaken": "{{value}} artıq alınıb",
+    "notInValidFormat": "{{value}} düzgün formatda deyil",
+    "notValid": "{{value}} düzgün deyil",
+    "mustBeBetween": "{{value}} uzunluğu mütləq {{min}} ~ {{max}} simvol arasında olmalıdır",
+    "pictureSizeMaxSize": "Şəklin ölçüsü {{value}}-dən az olmalıdır",
+    "passwordLowerAlphabetRequired": "Şifrəni təxmin etmək çox asandır. Bir neçə kiçik hərf əlavə edin",
+    "passwordUpperAlphabetRequired": "Şifrəni təxmin etmək çox asandır. Bir neçə böyük hərf əlavə edin",
+    "passwordSpecialCharacterRequired": "Şifrəni təxmin etmək çox asandır. Bir neçə simvol (xüsusi) əlavə edin",
+    "notMatchingWith": "{{value}} , {{matchValue}} ilə uyğun gəlmir",
+    "maxLength": "{{prop}} uzunluğu {{value}} simvoldan çox ola bilməz",
+    "minLength": "{{prop}} uzunluğu {{value}} simvoldan az ola bilməz",
+    "valueGreateThan": "Value must be greater than {{value}}"
+  },
+  "toastr": {
+    "confirmBtnText": "Bəli, sil!",
+    "cancelBtnText": "Ləğv et",
+    "title": "Əminsən?",
+    "message": "Bu qeydi həqiqətən silmək istəyirsiniz? Bu prosesi geri qaytarmaq mümkün deyil."
+  }
+}

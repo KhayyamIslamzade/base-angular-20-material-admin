@@ -1,0 +1,32 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+footer {
+  display: flex;
+  flex-direction: column;
+  padding: 1% 15%;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-color: var(--mat-sys-on-background);
+  @include respond(phone) {
+    padding: 5% 15%;
+  }
+
+  p {
+    font-weight: 500;
+  }
+  .copyright-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    @include respond(phone) {
+      flex-direction: column;
+      //   align-items: flex-end;
+    }
+    .name {
+      font-weight: bold;
+    }
+  }
+}

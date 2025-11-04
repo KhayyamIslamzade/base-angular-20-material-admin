@@ -1,0 +1,24 @@
+@use 'variables';
+@use 'mixins' as *;
+.login-container {
+  padding-top: 5%;
+  padding-bottom: 5%;
+  & > div {
+    @include respond(phone) {
+      margin-left: 10vw;
+      margin-right: 10vw;
+    }
+    @include respond(tablet) {
+      margin-left: 30vw;
+      margin-right: 30vw;
+    }
+    @include respond(desktop) {
+      margin-left: 40vw;
+      margin-right: 40vw;
+    }
+  }
+
+  label {
+    font-size: 0.7rem;
+  }
+}

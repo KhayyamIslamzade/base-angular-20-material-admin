@@ -1,0 +1,68 @@
+<!-- <mat-list class="sidebar">
+  <mat-list-item class="sidebar-menu-item" routerLink="/panel/blank-page" routerLinkActive="active">
+    <mat-icon matListItemIcon>home</mat-icon>
+    <div matListItemTitle>Dashboard</div>
+  </mat-list-item>
+  <mat-list-item class="sidebar-menu-item" routerLink="/panel/blank-page">
+    <mat-icon matListItemIcon>home</mat-icon>
+    <div matListItemTitle>Dashboard</div>
+  </mat-list-item>
+</mat-list> -->
+
+<mat-list class="sidebar-menu">
+
+  @for(item of visibleMenu();track trackById($index, item)){
+  @if(item.children?.length){
+
+  <!-- <div class="sidebar-group" (click)="toggleGroup(item.key)" role="button" tabindex="0">
+    <mat-icon>{{ item.icon }}</mat-icon>
+    <span class="label">{{ item.label }}</span>
+    <mat-icon [class.expanded]="expanded()[item.key]">expand_more</mat-icon>
+  </div> -->
+
+
+  <mat-list-item matRipple class="sidebar-menu-item root" (click)="toggleGroup(item.key)">
+    <div class="sidebar-menu-item-content">
+      <mat-icon>{{ item.icon || 'folder' }}</mat-icon>
+      <span class="sidebar-menu-item-label">{{ item.label }}</span>
+      <mat-icon>
+        {{ expanded()[item.key] ? 'expand_less' : 'expand_more' }}
+      </mat-icon>
+    </div>
+
+  </mat-list-item>
+
+  @if(expanded()[item.key]){
+  @for(child of item.children; track trackById($index, child)){
+  <ng-container [ngTemplateOutlet]="menuItemTemplate" [ngTemplateOutletContext]="{ item: child,className : 'child' }">
+  </ng-container>
+  }
+  }
+
+  }
+  @else{
+  <ng-container [ngTemplateOutlet]="menuItemTemplate" [ngTemplateOutletContext]="{ item: item , className : 'root' }">
+  </ng-container>
+  <!-- <mat-list-item class="sidebar-menu-item" [routerLink]="item.route" routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon matListItemIcon>{{ item.icon || 'chevron_right' }}</mat-icon>
+    <div matListItemTitle>{{ item.label }}</div>
+  </mat-list-item> -->
+  }
+
+  }
+
+</mat-list>
+
+
+<ng-template #menuItemTemplate let-item="item" let-className="className">
+  <mat-list-item matRipple [class]="'sidebar-menu-item ' + (className || '')" [routerLink]="item.route"
+    routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <div class="sidebar-menu-item-content">
+      <mat-icon matListItemIcon>{{ item.icon || 'chevron_right' }}</mat-icon>
+      <span class="sidebar-menu-item-label">{{ item.label }}</span>
+    </div>
+
+  </mat-list-item>
+</ng-template>
+<!-- <p class="sidebar-title">Help</p> -->

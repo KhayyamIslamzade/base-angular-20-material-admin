@@ -1,0 +1,42 @@
+<mat-toolbar class="header">
+  <button class="sidebar-toggler" matIconButton (click)="openMenu()">
+    @if(isMenuOpened)
+    {
+    <mat-icon>close</mat-icon>
+    }
+    @else{
+    <mat-icon>menu</mat-icon>
+    }
+  </button>
+  <h2><span>Admin Panel</span></h2>
+
+  <span class="spacer"></span>
+  <!-- User Avatar with Menu -->
+  <!-- <button mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-btn">
+    <img class="profile-avatar" src="assets/avatar.png" alt="User Avatar" *ngIf="userImageUrl; else defaultAvatar" />
+    <ng-template #defaultAvatar>
+      <mat-icon>account_circle</mat-icon>
+    </ng-template>
+  </button> -->
+
+
+  <div matRipple class="profile-section" [matMenuTriggerFor]="profileMenu">
+    <img class="profile-avatar" src="assets/avatar.png" alt="User Avatar" *ngIf="userImageUrl; else defaultAvatar" />
+    <ng-template #defaultAvatar>
+      <mat-icon>account_circle</mat-icon>
+    </ng-template>
+    <span class="user-name">{{ userName() }}</span>
+
+  </div>
+
+
+  <mat-menu #profileMenu="matMenu" class="profile-menu">
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+  <!-- <a mat-button routerLink="/users">Home</a>
+  <a mat-button routerLink="/add">About</a>
+  <a mat-button routerLink="/">Contact</a> -->
+</mat-toolbar>

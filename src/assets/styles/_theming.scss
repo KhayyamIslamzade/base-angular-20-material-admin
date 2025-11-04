@@ -1,0 +1,56 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+/////////////////////////
+/// mat-toolbar
+/////////////////////////
+.mat-drawer.mat-sidenav {
+  border-right: 1px solid var(--mat-sys-secondary-container);
+  border-radius: 0px;
+}
+
+// ✅ Custom overrides for Material components (CSS vars)
+:root {
+  --mat-toolbar-standard-height: 64px;
+  @include mat.table-overrides(
+    (
+      row-item-outline-color: var(--mat-sys-primary-fixed-dim),
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-width: 250px,
+    )
+  );
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-primary-container),
+      container-text-color: var(--mat-sys-primary),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-shape: 12px,
+      item-label-text-color: var(--mat-sys-primary),
+      item-icon-color: var(--mat-sys-primary),
+      item-hover-state-layer-color: var(--mat-sys-primary-container),
+    )
+  );
+  @include mat.card-overrides(
+    (
+      outlined-outline-color: var(--mat-sys-secondary-container),
+    )
+  );
+}

@@ -1,0 +1,7 @@
+@use '@angular/material' as mat;
+
+:root {
+  --app-element-hover-bg: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+  --app-element-hover-bg-focus: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+  --app-element-hover-bg-active: color-mix(in srgb, var(--mat-sys-on-surface) 16%, transparent);
+}
