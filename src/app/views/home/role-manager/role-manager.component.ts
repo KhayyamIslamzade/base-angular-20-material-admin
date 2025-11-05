@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { catchError, finalize, map, tap, throwError } from 'rxjs';
 import { IFilteredDataResult } from 'src/app/core/interfaces/IFilteredDataResult';
 import { IRole } from 'src/app/core/interfaces/IRole';
-import { roleMapPipe } from 'src/app/core/pipes/map-pipes/role-map.pipe';
+import { RoleMapPipe } from 'src/app/core/pipes/map-pipes/role-map.pipe';
 import { RoleService } from 'src/app/services/api/role.service';
 import { UserService } from 'src/app/services/api/user.service';
 import { RoleDialogComponent } from './role-dialog/role-dialog.component';
@@ -24,7 +24,7 @@ export class RoleManagerComponent implements OnInit {
   loading: boolean = false;
   constructor(
     private roleService: RoleService,
-    private roleMapPipe: roleMapPipe,
+    private roleMapPipe: RoleMapPipe,
     private popupService: PopupService,
     public dialog: MatDialog
   ) {}

@@ -13,13 +13,16 @@
     "nodata": "No data",
     "add": "Add",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "submit" : "Submit",
+    "cancel" : "Cancel"
   },
   "field": {
     "email": "E-mail",
     "emailOrUsername": "E-mail / Username",
     "userName": "Username",
     "name": "Name",
+    "roles": "Roles",
     "surname": "Surname",
     "firstName": "First Name",
     "lastName": "Last Name",

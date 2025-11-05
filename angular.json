@@ -26,7 +26,9 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -34,7 +36,11 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              { "glob": "**/*", "input": "src/assets", "output": "assets" }
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets"
+              }
             ],
             "styles": [
               "./node_modules/ngx-toastr/toastr.css",
@@ -42,9 +48,13 @@
               "./node_modules/bootstrap/dist/css/bootstrap.min.css",
               "./src/assets/styles/styles.scss"
             ],
-            "scripts": ["./node_modules/jquery/dist/jquery.min.js"],
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js"
+            ],
             "stylePreprocessorOptions": {
-              "includePaths": ["src/assets/styles"]
+              "includePaths": [
+                "src/assets/styles"
+              ]
             }
           },
           "configurations": {
@@ -89,7 +99,10 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -98,13 +111,27 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/assets/styles/styles.scss"]
+            "styles": [
+              "src/assets/styles/styles.scss"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
           }
         }
       }
     }
   },
   "cli": {
-    "analytics": false
+    "analytics": false,
+    "schematicCollections": [
+      "angular-eslint"
+    ]
   }
 }

@@ -11,7 +11,7 @@
       <label class="form-label">{{ 'field.name' | translate }}</label>
       <input class="form-control" formControlName="name" [placeholder]="'field.name' | translate" />
 
-      @if(form.submitted){ @if(myForm.get('name')?.errors?.['required']){
+      @if(form.submitted) { @if(myForm.get('name')?.hasError('required')) {
 
       <p>
         <small class="text-danger"
@@ -24,7 +24,7 @@
           }}.</small
         >
       </p>
-      } @else if(myForm.get('name')?.errors?.['maxlength']){
+      } @else if(myForm.get('name')?.hasError('maxlength')){
 
       <p>
         <small class="text-danger d-block">
@@ -37,29 +37,6 @@
                     myForm.get("name")?.errors?.['maxlength']
                     .requiredLength
                     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
           }}.</small
         >
@@ -75,7 +52,7 @@
         [placeholder]="'field.description' | translate"
       ></textarea>
 
-      @if(form.submitted&& myForm.get('description')?.errors?.['maxlength']){
+      @if(form.submitted&& myForm.get('description')?.hasError('maxlength')){
 
       <p>
         <small class="text-danger d-block">
@@ -87,7 +64,6 @@
                     myForm.get("description")?.errors?.['maxlength']
                     .requiredLength
                     }
-
           }}.</small
         >
       </p>
@@ -98,10 +74,10 @@
   </mat-dialog-content>
   <mat-dialog-actions>
     <button mat-button mat-dialog-close color="primary">
-      {{ 'button.cancel' | translate }}
+      {{ 'dictionary.cancel' | translate }}
     </button>
     <button type="submit" mat-flat-button color="primary" [disabled]="loading">
-      {{ 'button.submit' | translate }}
+      {{ 'dictionary.submit' | translate }}
       <mat-icon *ngIf="loading"><mat-spinner color="accent" diameter="20"> </mat-spinner></mat-icon>
     </button>
   </mat-dialog-actions>

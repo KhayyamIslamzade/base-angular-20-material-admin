@@ -8,6 +8,7 @@ import { UserMapPipe } from 'src/app/core/pipes/map-pipes/user-map.pipe';
 import { UserService } from 'src/app/services/api/user.service';
 import { PopupService } from 'src/app/services/popup.service';
 import { RoleDialogComponent } from '../role-manager/role-dialog/role-dialog.component';
+import { UserDialogComponent } from './user-dialog/user-dialog.component';
 
 @Component({
   selector: 'app-user-manager',
@@ -38,7 +39,6 @@ export class UserManagerComponent {
     return this.getUsers().pipe(
       tap((data) => {
         this.list = data.items;
-        console.log('🚀 ~ UserManagerComponent ~ fetchUsers ~ this.list:', this.list);
         this.totalCount = data.totalCount;
       }),
       finalize(() => {
@@ -73,8 +73,8 @@ export class UserManagerComponent {
   }
 
   onAddClick(): void {
-    const dialogRef = this.dialog.open(RoleDialogComponent, {
-      minWidth: '30%',
+    const dialogRef = this.dialog.open(UserDialogComponent, {
+      minWidth: '40%',
       data: {
         mode: 'create',
       },
@@ -87,12 +87,12 @@ export class UserManagerComponent {
     });
   }
 
-  onEditClick(item: IRole) {
-    const dialogRef = this.dialog.open(RoleDialogComponent, {
+  onEditClick(item: IUser) {
+    const dialogRef = this.dialog.open(UserDialogComponent, {
       minWidth: '40%',
       data: {
         mode: 'update',
-        roleId: item.id,
+        userId: item.id,
       },
     });
 
@@ -105,7 +105,6 @@ export class UserManagerComponent {
 
   onDeleteClick(row: IRole) {
     this.popupService.areYouSureAlert((result: any) => {
-      //delete all related
       if (result.isConfirmed) {
         this.userService
           .delete(row.id)

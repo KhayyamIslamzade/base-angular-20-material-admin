@@ -3,7 +3,7 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { finalize, map, tap } from 'rxjs';
 import { IPermission } from 'src/app/core/interfaces/IPermission';
-import { roleMapPipe } from 'src/app/core/pipes/map-pipes/role-map.pipe';
+import { RoleMapPipe } from 'src/app/core/pipes/map-pipes/role-map.pipe';
 import { ModalMode } from 'src/app/core/types';
 import { RoleService } from 'src/app/services/api/role.service';
 
@@ -30,7 +30,7 @@ export class RoleDialogComponent implements OnInit {
 
   constructor(
     private roleService: RoleService,
-    private roleMapPipe: roleMapPipe,
+    private roleMapPipe: RoleMapPipe,
     public dialogRef: MatDialogRef<RoleDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: IModalData
   ) {}
@@ -65,7 +65,7 @@ export class RoleDialogComponent implements OnInit {
     if (this.myForm.invalid || this.loading) return;
 
     this.loading = true;
-    const payload = this.myForm.getRawValue(); // safer than .value if you use disabled controls
+    const payload = this.myForm.getRawValue();
 
     const op$ =
       this.data.mode === 'create'
@@ -79,9 +79,7 @@ export class RoleDialogComponent implements OnInit {
       )
       .subscribe({
         error: (err) => {
-          // optional: surface the error to the UI / logger
-          // this.errorMessage = extractMessage(err);
-          console.error('Save failed', err);
+          console.error('Role Save failed', err);
         },
       });
   }

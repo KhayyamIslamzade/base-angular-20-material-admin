@@ -22,7 +22,7 @@
         <input id="emailOrUsername" type="text" class="form-control border-radius-none"
           formControlName="emailOrUsername" />
 
-        @if(myForm.get('emailOrUsername')?.errors?.["required"] && form.submitted)
+        @if(myForm.get('emailOrUsername')?.hasError("required") && form.submitted)
         {
         <div>
           <p>
@@ -43,7 +43,7 @@
         <label for="password">{{ "field.password" | translate
           }}<span class="color-red">&nbsp;*</span></label>
         <input id="password" type="password" class="form-control border-radius-none" formControlName="password" />
-        @if(myForm.get('password')?.errors?.["required"] && form.submitted)
+        @if(myForm.get('password')?.hasError("required") && form.submitted)
         {
         <div>
           <p>

@@ -5,7 +5,7 @@ import { Injectable, Pipe, PipeTransform } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
-export class roleMapPipe implements PipeTransform {
+export class RoleMapPipe implements PipeTransform {
   constructor() {}
   transform(data: any): IRole {
     const obj: IRole = {
