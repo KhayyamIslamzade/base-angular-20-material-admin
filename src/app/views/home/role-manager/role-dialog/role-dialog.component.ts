@@ -25,7 +25,7 @@ export class RoleDialogComponent implements OnInit {
     id: new FormControl<string | null>(null),
     name: new FormControl<string | null>(null, [Validators.required, Validators.maxLength(64)]),
     description: new FormControl<string | null>(null, [Validators.maxLength(256)]),
-    permissionKeywords: new FormControl(null),
+    permissionKeywords: new FormControl<string[]>([]),
   });
 
   constructor(

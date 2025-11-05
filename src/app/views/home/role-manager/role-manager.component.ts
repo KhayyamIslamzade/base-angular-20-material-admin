@@ -21,6 +21,7 @@ export class RoleManagerComponent implements OnInit {
   totalCount: number = 0;
   list: IRole[] = [];
   displayedColumns: string[] = ['id', 'name', 'options'];
+  loading: boolean = false;
   constructor(
     private roleService: RoleService,
     private roleMapPipe: roleMapPipe,
@@ -33,13 +34,18 @@ export class RoleManagerComponent implements OnInit {
   }
 
   fetchRoles() {
+    this.loading = true;
     return this.getRoles().pipe(
       tap((data) => {
         this.list = data.items;
         this.totalCount = data.totalCount;
+      }),
+      finalize(() => {
+        this.loading = false;
       })
     );
   }
+
   getRoles() {
     return this.roleService
       .getAll({
@@ -67,9 +73,7 @@ export class RoleManagerComponent implements OnInit {
         catchError((err) => {
           return throwError(() => err);
         }),
-        finalize(() => {
-          // this.loading = false;
-        })
+        finalize(() => {})
       );
   }
 
@@ -87,6 +91,7 @@ export class RoleManagerComponent implements OnInit {
       dialogRef.close();
     });
   }
+
   onEditClick(item: IRole) {
     const dialogRef = this.dialog.open(RoleDialogComponent, {
       minWidth: '40%',
@@ -102,6 +107,7 @@ export class RoleManagerComponent implements OnInit {
       dialogRef.close();
     });
   }
+
   onDeleteClick(row: IRole) {
     this.popupService.areYouSureAlert((result: any) => {
       //delete all related

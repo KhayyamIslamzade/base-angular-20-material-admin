@@ -1,50 +1,56 @@
 <mat-card appearance="outlined" class="role-manager-card">
-    <mat-card-header>
-        <mat-card-title>Role Manager</mat-card-title>
-    </mat-card-header>
-    <mat-card-actions align="end">
-        <button matButton="filled" (click)="onAddClick()"><mat-icon>add</mat-icon>Add Role</button>
-    </mat-card-actions>
-    <mat-card-content class="my-3">
-        <div>
-            <table mat-table [dataSource]="list" class="mat-elevation-z8">
+  <mat-card-header>
+    <mat-card-title>Role Manager</mat-card-title>
+  </mat-card-header>
+  <mat-card-actions align="end">
+    <button matButton="filled" (click)="onAddClick()" [disabled]="loading">
+      <mat-icon>add</mat-icon>Add Role
+    </button>
+  </mat-card-actions>
+  <mat-card-content class="my-3">
+    <div>
+      <table mat-table [dataSource]="list" class="mat-elevation-z8">
+        <!-- Position Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Id</th>
+          <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
 
-                <!-- Position Column -->
-                <ng-container matColumnDef="id">
-                    <th mat-header-cell *matHeaderCellDef> Id </th>
-                    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-                </ng-container>
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
 
-                <!-- Name Column -->
-                <ng-container matColumnDef="name">
-                    <th mat-header-cell *matHeaderCellDef> Name </th>
-                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
-                </ng-container>
+        <!-- Options Column -->
+        <ng-container matColumnDef="options">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let element">
+            <div class="d-flex flex-row justify-content-end">
+              <button matButton (click)="onEditClick(element)">
+                <mat-icon>edit</mat-icon>
+                {{ 'dictionary.edit' | translate }}
+              </button>
+              <button matButton (click)="onDeleteClick(element)">
+                <mat-icon>delete</mat-icon>
+                {{ 'dictionary.delete' | translate }}
+              </button>
+            </div>
+          </td>
+        </ng-container>
 
-                <!-- Options Column -->
-                <ng-container matColumnDef="options">
-                    <th mat-header-cell *matHeaderCellDef> </th>
-                    <td mat-cell *matCellDef="let element">
-                        <div class="d-flex flex-row justify-content-end">
-                            <button matButton (click)="onEditClick(element)">
-                                <mat-icon>edit</mat-icon>
-                                {{ "dictionary.edit" | translate }}
-                            </button>
-                            <button matButton (click)="onDeleteClick(element)">
-                                <mat-icon>delete</mat-icon>
-                                {{ "dictionary.delete" | translate }}
-                            </button>
-                        </div>
-                    </td>
-                </ng-container>
-
-                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-            <mat-paginator [length]="totalCount" [pageSize]="limit" [pageIndex]="page" [pageSizeOptions]="[5, 10, 25]"
-                (page)="onPageChange($event)" aria-label="Select page">
-            </mat-paginator>
-        </div>
-
-    </mat-card-content>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+      <mat-paginator
+        [length]="totalCount"
+        [pageSize]="limit"
+        [pageIndex]="page"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)"
+        aria-label="Select page"
+      >
+      </mat-paginator>
+    </div>
+  </mat-card-content>
 </mat-card>

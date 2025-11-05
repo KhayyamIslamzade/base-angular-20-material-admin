@@ -36,14 +36,12 @@ export class APIInterceptor implements HttpInterceptor {
   ) {}
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    console.log('Intercepting Requests 1');
     const token = this.tokenService.getToken();
 
     let newReq = this.generateRequest(req, token);
 
     return next.handle(newReq).pipe(
       catchError((error) => {
-        console.log('🚀 ~ APIInterceptor ~ intercept ~ error:', error);
         const { params } = req;
         const status = error.status;
 
@@ -58,7 +56,6 @@ export class APIInterceptor implements HttpInterceptor {
 
         switch (status) {
           case 401: {
-            console.log('401');
             return this.handle401Error(req, next);
           }
           case 0:
@@ -84,7 +81,6 @@ export class APIInterceptor implements HttpInterceptor {
   private handle401Error(request: HttpRequest<any>, next: HttpHandler) {
     if (!this.isRefreshing) {
       this.isRefreshing = true;
-      console.log('🚀 ~ APIInterceptor ~ handle401Error ~ this.isRefreshing:', this.isRefreshing);
       this.refreshTokenSubject.next(null);
 
       const token = this.tokenService.getToken();
@@ -103,7 +99,6 @@ export class APIInterceptor implements HttpInterceptor {
             return next.handle(this.generateRequest(request, newToken));
           }),
           catchError((err) => {
-            console.log('🚀 ~ APIInterceptor ~ handle401Error ~ err:', err);
             this.isRefreshing = false;
             this.authService.logout();
 

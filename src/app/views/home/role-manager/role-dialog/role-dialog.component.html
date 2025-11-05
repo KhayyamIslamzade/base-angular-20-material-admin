@@ -1,44 +1,34 @@
 <form [formGroup]="myForm" #form="ngForm" (ngSubmit)="_onSubmit()">
-    <h1 mat-dialog-title>
+  <h1 mat-dialog-title>
+    @switch (data.mode) { @case ('create') {
+    {{ 'dictionary.add' | translate }}
+    } @case ('update') {
+    {{ 'dictionary.edit' | translate }}
+    } @default { } } Modal
+  </h1>
+  <mat-dialog-content>
+    <div class="form-group">
+      <label class="form-label">{{ 'field.name' | translate }}</label>
+      <input class="form-control" formControlName="name" [placeholder]="'field.name' | translate" />
 
-        @switch (data.mode) {
-        @case ('create') {
-        {{ "dictionary.add" | translate }}
-        }
-        @case ('update') {
-        {{ "dictionary.edit" | translate }}
-        }
-        @default {
-        }
-        }
-        Modal
+      @if(form.submitted){ @if(myForm.get('name')?.errors?.['required']){
 
+      <p>
+        <small class="text-danger"
+          >{{
+            'validationMessage.isRequired'
+              | translate
+                : {
+                    value: ('field.name' | translate)
+                  }
+          }}.</small
+        >
+      </p>
+      } @else if(myForm.get('name')?.errors?.['maxlength']){
 
-    </h1>
-    <mat-dialog-content>
-
-        <div class="form-group">
-            <label class="form-label">{{ "field.name" | translate }}</label>
-            <input class="form-control" formControlName="name" [placeholder]="'field.name' | translate" />
-
-            @if(form.submitted){
-            @if(myForm.get('name')?.errors?.['required']){
-
-            <p>
-                <small class="text-danger">{{
-                    "validationMessage.isRequired"
-                    | translate
-                    : {
-                    value: ("field.name" | translate)
-                    }
-                    }}.</small>
-            </p>
-            }
-            @else if(myForm.get('name')?.errors?.['maxlength']){
-
-            <p>
-                <small class="text-danger d-block">
-                    {{
+      <p>
+        <small class="text-danger d-block">
+          {{
                     "validationMessage.maxLength"
                     | translate
                     : {
@@ -47,24 +37,49 @@
                     myForm.get("name")?.errors?.['maxlength']
                     .requiredLength
                     }
-                    }}.</small>
-            </p>
-            }
-            }
-
-        </div>
-        <div class="form-group">
-            <label class="form-label">{{ "field.description" | translate }}</label>
-            <textarea class="form-control" rows="4" formControlName="description"
-                [placeholder]="'field.description' | translate"></textarea>
 
 
-            @if(form.submitted&& myForm.get('description')?.errors?.['maxlength']){
 
-            <p>
-                <small class="text-danger d-block">
-                    {{
-                    "validationMessage.maxLength"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          }}.</small
+        >
+      </p>
+      } }
+    </div>
+    <div class="form-group">
+      <label class="form-label">{{ 'field.description' | translate }}</label>
+      <textarea
+        class="form-control"
+        rows="4"
+        formControlName="description"
+        [placeholder]="'field.description' | translate"
+      ></textarea>
+
+      @if(form.submitted&& myForm.get('description')?.errors?.['maxlength']){
+
+      <p>
+        <small class="text-danger d-block">
+          {{                    "validationMessage.maxLength"
                     | translate
                     : {
                     prop: ("field.description" | translate),
@@ -72,24 +87,22 @@
                     myForm.get("description")?.errors?.['maxlength']
                     .requiredLength
                     }
-                    }}.</small>
-            </p>
-            }
 
-        </div>
+          }}.</small
+        >
+      </p>
+      }
+    </div>
 
-        @if (!loading) {
-        <app-permission-select (onChange)="onPermissionChange($event)"
-            [selecteds]="myForm.get('permissionKeywords')?.value"></app-permission-select>
-        }
-    </mat-dialog-content>
-    <mat-dialog-actions class="flex-column flex-nowrap" align="end">
-        <button type="submit" mat-flat-button color="primary" [disabled]="loading" class="w-100">
-            {{ "button.submit" | translate }}
-            <mat-icon *ngIf="loading"><mat-spinner color="accent" diameter="20"> </mat-spinner></mat-icon>
-        </button>
-        <button mat-button mat-dialog-close color="primary" class="text-decoration-underline w-100">
-            {{ "button.cancel" | translate }}
-        </button>
-    </mat-dialog-actions>
+    <app-permission-select formControlName="permissionKeywords"></app-permission-select>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close color="primary">
+      {{ 'button.cancel' | translate }}
+    </button>
+    <button type="submit" mat-flat-button color="primary" [disabled]="loading">
+      {{ 'button.submit' | translate }}
+      <mat-icon *ngIf="loading"><mat-spinner color="accent" diameter="20"> </mat-spinner></mat-icon>
+    </button>
+  </mat-dialog-actions>
 </form>
