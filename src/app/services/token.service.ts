@@ -41,9 +41,11 @@ export class TokenService {
     localStorage.removeItem(this.refreshTokenKey);
     localStorage.removeItem(this.refreshTokenExpireDateKey);
   }
-  getTokenDecoded(): IToken | null {
-    var token = this.getToken();
-    if (token) {
+
+  decodeToken(token: string): IToken | null {
+    if (!token) return null;
+
+    try {
       var base64Url = token.split('.')[1];
       var base64 = base64Url?.replace('-', '+').replace('_', '/');
       var obj = JSON.parse(atob(base64));
@@ -57,8 +59,24 @@ export class TokenService {
         jti: obj['jti'],
         permissions: JSON.parse(obj['permissions'] ?? '[]'),
       };
+    } catch {
+      return null;
     }
-    return null;
+  }
+  isTokenExpired(token: string) {
+    if (!token) return true;
+
+    try {
+      const decoded: any = this.decodeToken(token);
+      const exp = decoded.exp;
+
+      if (!exp) return true;
+
+      const now = Math.floor(Date.now() / 1000);
+      return exp < now;
+    } catch {
+      return true;
+    }
   }
   getRefreshTokenDecoded(): IRefreshTokenDecoded | null {
     const token = this.getRefreshToken();

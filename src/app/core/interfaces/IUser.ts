@@ -1,8 +1,8 @@
+import { IRole } from './IRole';
+
 export interface IUser {
   id: string;
   userName: string;
   email: string;
-  // name?: string;
-  // surname?: string;
-  // fullName?: string;
+  roles?: IRole[];
 }

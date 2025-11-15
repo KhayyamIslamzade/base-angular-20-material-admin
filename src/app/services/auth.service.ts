@@ -95,8 +95,9 @@ export class AuthService {
 
   checkHasPermission(permissions: Array<string>) {
     permissions = permissions.map((c) => c.toLowerCase());
-    const token = this.tokenService.getTokenDecoded();
-    const userPermissions = token?.permissions.map((c) => c.toLowerCase());
+    const token = this.tokenService.getToken();
+    const decodedToken = this.tokenService.decodeToken(token);
+    const userPermissions = decodedToken?.permissions.map((c) => c.toLowerCase());
     if (userPermissions && userPermissions.length > 0) {
       const hasPermission = userPermissions.some((up) => permissions.includes(up.toLowerCase()));
       return hasPermission;
@@ -106,7 +107,10 @@ export class AuthService {
   }
   checkIsAuthenticated() {
     const token = this.tokenService.getToken();
-    return token != null && token != undefined && token != '';
+    if (!token) return false;
+    if (this.tokenService.isTokenExpired(token)) return false;
+
+    return true;
   }
 
   isAuthenticated: boolean = false;

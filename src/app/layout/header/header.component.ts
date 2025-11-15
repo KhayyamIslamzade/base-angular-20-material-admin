@@ -60,7 +60,8 @@ export class HeaderComponent implements OnInit {
   }
 
   getUserName(): string | null {
-    let userName = this.tokenService.getTokenDecoded()?.name;
+    const token = this.tokenService.getToken();
+    const userName = this.tokenService.decodeToken(token)?.name;
     return userName ?? null;
   }
 }

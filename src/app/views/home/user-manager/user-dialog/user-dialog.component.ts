@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { map, tap, finalize, catchError, throwError } from 'rxjs';
 import { IFilteredDataResult } from 'src/app/core/interfaces/IFilteredDataResult';
 import { IRole } from 'src/app/core/interfaces/IRole';
+import { IUser } from 'src/app/core/interfaces/IUser';
 import { RoleMapPipe } from 'src/app/core/pipes/map-pipes/role-map.pipe';
 import { UserMapPipe } from 'src/app/core/pipes/map-pipes/user-map.pipe';
 import { ModalMode } from 'src/app/core/types';
@@ -66,9 +67,14 @@ export class UserDialogComponent {
       if (!this.data.userId) throw new Error('User id is required!');
 
       this.loading = true;
-      this.getUser(this.data.userId).subscribe((data: any) => {
-        console.log('🚀 ~ UserDialogComponent ~ ngOnInit ~ data:', data);
-        this.myForm.patchValue(data);
+      this.getUser(this.data.userId).subscribe((data: IUser) => {
+        const patchData = {
+          id: data.id,
+          email: data.email,
+          userName: data.userName,
+          roleIds: data.roles?.map((e) => e.id),
+        };
+        this.myForm.patchValue(patchData);
         this.fetchRoles()
           .pipe(
             finalize(() => {
