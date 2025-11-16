@@ -13,6 +13,6 @@ import { HasPermissionDirective } from '../core/directives/hasPermission.directi
     }),
     MaterialModule,
   ],
-  exports: [TranslateModule, MaterialModule],
+  exports: [HasPermissionDirective, TranslateModule, MaterialModule],
 })
 export class SharedModule {}

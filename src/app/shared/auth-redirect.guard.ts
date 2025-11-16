@@ -25,7 +25,6 @@ export class AuthRedirectGuard implements CanActivate, CanActivateChild {
   }
   checkActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     var isAuthenticated = this.authService.checkIsAuthenticated();
-    console.log('🚀 ~ AuthRedirectGuard ~ checkActivate ~ isAuthenticated:', isAuthenticated);
     if (isAuthenticated) {
       this.router.navigate(['/panel']);
       return false;

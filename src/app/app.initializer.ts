@@ -5,8 +5,6 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 
 export function appInitializerFactory(translate: TranslateService) {
   return () => {
-    console.log('app initiliazer');
-
     var currentLang = localStorage.getItem('lang');
     if (currentLang == null || currentLang == undefined) {
       currentLang = defaultLang;

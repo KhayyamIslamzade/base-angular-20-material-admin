@@ -93,13 +93,23 @@ export class AuthService {
     return isAdmin;
   }
 
-  checkHasPermission(permissions: Array<string>) {
-    permissions = permissions.map((c) => c.toLowerCase());
+  getPermissions(): string[] {
     const token = this.tokenService.getToken();
+
     const decodedToken = this.tokenService.decodeToken(token);
     const userPermissions = decodedToken?.permissions.map((c) => c.toLowerCase());
+    return userPermissions ?? [];
+  }
+
+  checkHasPermission(permissions: Array<string>) {
+    permissions = permissions.map((c) => c.toLowerCase());
+    const userPermissions = this.getPermissions();
+
     if (userPermissions && userPermissions.length > 0) {
-      const hasPermission = userPermissions.some((up) => permissions.includes(up.toLowerCase()));
+      const isAdmin = userPermissions.includes('admin');
+
+      const hasPermission =
+        isAdmin || userPermissions.some((up) => permissions.includes(up.toLowerCase()));
       return hasPermission;
     }
 

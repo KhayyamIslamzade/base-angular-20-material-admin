@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home.component';
+import { PermissionGuard } from 'src/app/shared/permission.guard';
 
 const routes: Routes = [
   {
@@ -16,11 +17,15 @@ const routes: Routes = [
         path: 'user-manager',
         loadChildren: () =>
           import('./user-manager/user-manager.module').then((m) => m.UserManagerModule),
+        canActivate: [PermissionGuard],
+        data: { permissions: ['user_list'] },
       },
       {
         path: 'role-manager',
         loadChildren: () =>
           import('./role-manager/role-manager.module').then((m) => m.RoleManagerModule),
+        canActivate: [PermissionGuard],
+        data: { permissions: ['role_list'] },
       },
     ],
   },

@@ -57,7 +57,6 @@ export class RoleDialogComponent implements OnInit {
     );
   }
   onPermissionChange(item: IPermission[]) {
-    console.log(item);
     const permissionIds = item.map((e) => e.keyword);
     this.myForm.controls['permissionKeywords'].setValue(permissionIds);
   }
