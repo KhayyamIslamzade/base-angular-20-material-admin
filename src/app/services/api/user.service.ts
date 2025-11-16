@@ -22,7 +22,11 @@ export class UserService {
   update(data: any) {
     return this.http.put(USER_URLS.UPDATE_URL, data);
   }
-  changPassowrd(id: string, oldPassword: string, password: string, confirmPassword: string) {
+  changPassword(id: string, oldPassword: string, password: string, confirmPassword: string) {
+    console.log(
+      '🚀 ~ UserService ~ changPassword ~ id: string, oldPassword: string, password: string, confirmPassword: string:',
+      { id, oldPassword, password, confirmPassword }
+    );
     return this.http.put(USER_URLS.CHANGE_PASSWORD_URl(id), {
       oldPassword,
       password,

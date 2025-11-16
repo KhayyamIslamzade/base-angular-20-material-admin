@@ -35,6 +35,10 @@
                 <mat-icon>edit</mat-icon>
                 {{ 'dictionary.edit' | translate }}
               </button>
+              <button matButton (click)="onChangePasswordClick(element)">
+                <mat-icon>key</mat-icon>
+                {{ 'dictionary.changePassword' | translate }}
+              </button>
               <button matButton (click)="onDeleteClick(element)">
                 <mat-icon>delete</mat-icon>
                 {{ 'dictionary.delete' | translate }}
@@ -46,14 +50,8 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
       </table>
-      <mat-paginator
-        [length]="totalCount"
-        [pageSize]="limit"
-        [pageIndex]="page"
-        [pageSizeOptions]="[5, 10, 25]"
-        (page)="onPageChange($event)"
-        aria-label="Select page"
-      >
+      <mat-paginator [length]="totalCount" [pageSize]="limit" [pageIndex]="page" [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)" aria-label="Select page">
       </mat-paginator>
     </div>
   </mat-card-content>

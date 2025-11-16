@@ -9,6 +9,7 @@ import { UserService } from 'src/app/services/api/user.service';
 import { PopupService } from 'src/app/services/popup.service';
 import { RoleDialogComponent } from '../role-manager/role-dialog/role-dialog.component';
 import { UserDialogComponent } from './user-dialog/user-dialog.component';
+import { ChangePasswordDialogComponent } from './change-password-dialog/change-password-dialog.component';
 
 @Component({
   selector: 'app-user-manager',
@@ -99,6 +100,19 @@ export class UserManagerComponent {
     dialogRef.componentInstance.onSubmit.subscribe(() => {
       this.popupService.created();
       this.fetchUsers().subscribe();
+      dialogRef.close();
+    });
+  }
+  onChangePasswordClick(item: IUser) {
+    const dialogRef = this.dialog.open(ChangePasswordDialogComponent, {
+      minWidth: '40%',
+      data: {
+        userId: item.id,
+      },
+    });
+
+    dialogRef.componentInstance.onSubmit.subscribe(() => {
+      this.popupService.updated();
       dialogRef.close();
     });
   }

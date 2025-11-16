@@ -143,7 +143,6 @@ export class UserDialogComponent {
       );
   }
   _onSubmit() {
-    console.log(this.myForm);
     if (this.myForm.invalid || this.loading) return;
 
     this.loading = true;

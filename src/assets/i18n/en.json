@@ -8,14 +8,14 @@
     "typePassword": "Type your password.",
 
     "state": "State",
-    "changePassword": "Change password",
+    "changePassword": "Change passwordUpperAlphabetRequired",
     "logout": "Logout",
     "nodata": "No data",
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
-    "submit" : "Submit",
-    "cancel" : "Cancel"
+    "submit": "Submit",
+    "cancel": "Cancel"
   },
   "field": {
     "email": "E-mail",
@@ -37,7 +37,7 @@
     "description": "Description"
   },
   "validationMessage": {
-    "isRequired": "{{value}} cant't be blank",
+    "isRequired": "{{value}} can't be blank",
     "alreadyTaken": "{{value}} has already been taken",
     "notInValidFormat": "{{value}} not in valid format",
     "notValid": "{{value}} is not valid",
